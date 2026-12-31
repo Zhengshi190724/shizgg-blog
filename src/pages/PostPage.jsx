@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, Clock3, Hash, Link2 } from 'lucide-react';
@@ -23,6 +23,7 @@ import MermaidDiagram from '../components/MermaidDiagram/MermaidDiagram.jsx';
 import SeriesNavigation from '../components/SeriesNavigation/SeriesNavigation.jsx';
 import PostShareActions from '../components/PostShareActions/PostShareActions.jsx';
 import {
+  articleHeadingId,
   markdownSanitizeSchema,
   markdownTextColorClass,
 } from '../utils/markdownHtml.js';
@@ -54,15 +55,21 @@ function nodeText(node) {
 
 export default function PostPage() {
   const { slug } = useParams();
+  return <Article key={slug} slug={slug} />;
+}
+
+function Article({ slug }) {
   const { getPostBySlug, getAdjacentPosts, getRelatedPosts, getPostsBySeries, loadPostBySlug } = usePosts();
   const post = getPostBySlug(slug);
   const [content, setContent] = useState('');
   const [contentError, setContentError] = useState(false);
+  const tocHeadings = useMemo(() => post?.headings.map((heading) => ({
+    ...heading,
+    id: articleHeadingId(heading.id),
+  })), [post]);
 
   useEffect(() => {
     let active = true;
-    setContent('');
-    setContentError(false);
     if (!post) return () => { active = false; };
 
     loadPostBySlug(post.slug)
@@ -126,7 +133,7 @@ export default function PostPage() {
       return (
         <h2 {...props}>
           {children}
-          {props.id && <a className="heading-anchor" href={`#${props.id}`} aria-label="复制本节链接"><Link2 size={15} /></a>}
+          {props.id && <Link className="heading-anchor" to={`#${props.id}`} aria-label="本节链接"><Link2 size={15} /></Link>}
         </h2>
       );
     },
@@ -134,7 +141,7 @@ export default function PostPage() {
       return (
         <h3 {...props}>
           {children}
-          {props.id && <a className="heading-anchor" href={`#${props.id}`} aria-label="复制本节链接"><Link2 size={14} /></a>}
+          {props.id && <Link className="heading-anchor" to={`#${props.id}`} aria-label="本节链接"><Link2 size={14} /></Link>}
         </h3>
       );
     },
@@ -205,10 +212,10 @@ export default function PostPage() {
       </header>
 
       <div className={`post-layout${post.headings.length === 0 ? ' post-layout--no-toc' : ''}`}>
-        <TableOfContents headings={post.headings} />
+        <TableOfContents headings={tocHeadings} ready={Boolean(content)} />
 
         <div className="post-body">
-          <TableOfContents headings={post.headings} mobile />
+          <TableOfContents headings={tocHeadings} ready={Boolean(content)} mobile />
           <SeriesNavigation currentSlug={post.slug} name={post.series} posts={seriesPosts} />
           {contentError ? (
             <div className="post-content-state" role="alert">

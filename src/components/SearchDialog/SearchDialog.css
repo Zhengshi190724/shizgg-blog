@@ -72,12 +72,28 @@
   position: relative;
   z-index: 3;
   display: flex;
-  padding: 10px 17px;
+  min-height: 40px;
+  padding: 0 17px;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
   color: var(--color-text-muted);
   font-size: 0.64rem;
   font-weight: 700;
+}
+
+.search-dialog__status button {
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  min-height: 36px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.search-dialog__status button:hover {
+  text-decoration: underline;
 }
 
 .search-results {

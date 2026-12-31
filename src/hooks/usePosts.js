@@ -9,7 +9,6 @@ import {
   getPostsByCategory,
   getPostsBySubcategory,
   getFeaturedPosts,
-  loadAllPostContents,
   loadPostBySlug,
   getPostsBySeries,
 } from '../utils/posts.js';
@@ -28,7 +27,6 @@ export function usePosts() {
     getPostsByCategory,
     getPostsBySubcategory,
     getFeaturedPosts,
-    loadAllPostContents,
     loadPostBySlug,
     getPostsBySeries,
   };

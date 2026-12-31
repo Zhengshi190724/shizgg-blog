@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronDown, ListTree } from 'lucide-react';
 import './TableOfContents.css';
 
@@ -7,54 +8,45 @@ function TocLinks({ headings, activeId }) {
     <ol className="toc-list">
       {headings.map((heading) => (
         <li key={heading.id} className={`toc-item toc-item--level-${heading.level}`}>
-          <a
+          <Link
             className={activeId === heading.id ? 'is-active' : ''}
-            href={`#${heading.id}`}
+            aria-current={activeId === heading.id ? 'location' : undefined}
+            to={`#${heading.id}`}
             onClick={(event) => {
               const details = event.currentTarget.closest('details');
-              if (details) {
-                event.preventDefault();
-                details.open = false;
-                window.history.pushState(null, '', `#${heading.id}`);
-                window.requestAnimationFrame(() => {
-                  document.getElementById(heading.id)?.scrollIntoView({
-                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-                    block: 'start',
-                  });
-                });
-              }
+              if (details) details.open = false;
             }}
           >
             <span>{heading.text}</span>
-          </a>
+          </Link>
         </li>
       ))}
     </ol>
   );
 }
 
-export default function TableOfContents({ headings, mobile = false }) {
+export default function TableOfContents({ headings, ready, mobile = false }) {
   const [activeId, setActiveId] = useState(headings[0]?.id || '');
 
   useEffect(() => {
+    if (!ready) return undefined;
     const elements = headings
       .map(({ id }) => document.getElementById(id))
       .filter(Boolean);
     if (elements.length === 0) return undefined;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: '-120px 0px -62% 0px', threshold: [0, 1] },
-    );
-
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, [headings]);
+    const update = () => {
+      const current = elements.findLast((el) => el.getBoundingClientRect().top <= 120);
+      setActiveId((current || elements[0]).id);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [headings, ready]);
 
   if (headings.length === 0) return null;
 

@@ -24,5 +24,5 @@ export const siteConfig = {
   logo: '/z-logo.svg',
   socialImage: '/social-card.png',
   socialImageAlt: 'SZ Blog - Code, systems and thoughtful work.',
-  github: 'https://github.com/Zhengshi190724/personal-blog',
+  github: 'https://github.com/Zhengshi190724/shizgg-blog',
 };

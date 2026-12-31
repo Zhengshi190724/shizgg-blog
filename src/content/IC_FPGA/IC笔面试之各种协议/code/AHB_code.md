@@ -2,7 +2,7 @@
 title: AHB_code
 date: 2026-09-30
 tags:
-  - APB
+  - AHB
 category: 技术
 featured: "false"
 draft: "false"

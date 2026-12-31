@@ -38,10 +38,6 @@ export async function loadPostBySlug(slug) {
   return contentCache.get(slug);
 }
 
-export function loadAllPostContents() {
-  return Promise.all(postMetadata.map((post) => loadPostBySlug(post.slug)));
-}
-
 export function getPostsByTag(tag) {
   return postMetadata.filter((post) => post.tags.includes(tag));
 }

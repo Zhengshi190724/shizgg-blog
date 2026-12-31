@@ -5,6 +5,7 @@ import Footer from './components/Layout/Footer.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ReadingHistory from './components/ReadingHistory/ReadingHistory.jsx';
 import AmbientMedia from './components/AmbientMedia/AmbientMedia.jsx';
+import RouteScroll from './components/Layout/RouteScroll.jsx';
 
 const PostPage = lazy(() => import('./pages/PostPage.jsx'));
 const TagPage = lazy(() => import('./pages/TagPage.jsx'));
@@ -51,6 +52,7 @@ export default function App() {
       <Header />
       <main className="page-content">
         <Suspense fallback={<RouteLoading />}>
+          <RouteScroll />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/posts/" element={<PostsPage />} />

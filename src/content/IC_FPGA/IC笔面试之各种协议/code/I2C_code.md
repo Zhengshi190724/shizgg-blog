@@ -1,5 +1,5 @@
 ---
-title: uart_code
+title: I2C_code
 date: 2026-09-02
 tags:
   - I2C

@@ -17,6 +17,10 @@ export const markdownSanitizeSchema = {
   },
 };
 
+export function articleHeadingId(id) {
+  return markdownSanitizeSchema.clobberPrefix + id;
+}
+
 export function markdownTextColorClass(color = '') {
   return textColorClasses[String(color).trim().toLowerCase()] || '';
 }
